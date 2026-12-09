@@ -1,0 +1,14 @@
+{
+  "domain": "xiaomi_smart_scent_diffuser",
+  "name": "Xiaomi Smart Scent Diffuser",
+  "codeowners": ["@truclk"],
+  "config_flow": true,
+  "dependencies": ["bluetooth_adapters"],
+  "documentation": "https://github.com/truclk/ha-xiaomi-smart-scent-diffuser",
+  "integration_type": "device",
+  "iot_class": "local_polling",
+  "issue_tracker": "https://github.com/truclk/ha-xiaomi-smart-scent-diffuser/issues",
+  "loggers": ["bleak", "bleak_retry_connector"],
+  "requirements": [],
+  "version": "0.1.0"
+}
