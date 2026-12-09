@@ -4,6 +4,9 @@ Custom integration that controls the **Xiaomi Smart Scent Diffuser** (Mi Home, B
 Bluetooth through Home Assistant's own Bluetooth stack. No add-on, no bridge service, no MQTT, no
 cloud at runtime. Works on Home Assistant Container (Docker), Core, and OS.
 
+Mi Home model id: `xiaomi.diffuser.xw002` (confirmed on a real unit; the retail model number was not
+confirmed from the device itself).
+
 > **Experimental.** Tested on one real unit (on/off and light). It is an independent community
 > project, not affiliated with Xiaomi. "Xiaomi" and "Mi Home" are trademarks of their owners.
 
