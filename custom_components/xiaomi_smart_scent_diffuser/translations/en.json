@@ -1,0 +1,53 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Xiaomi Smart Scent Diffuser",
+        "description": "Choose the diffuser, or type its Bluetooth address (as shown in the Mi Home device list, for example AA:BB:CC:DD:EE:FF). Close Mi Home on your phone first: the diffuser accepts one Bluetooth connection at a time.",
+        "data": {
+          "address": "Bluetooth address"
+        }
+      },
+      "key": {
+        "title": "Login key",
+        "description": "Paste the 64-character gatt_ltmk key for {address}. See the README for how to get it from your own Xiaomi account. It is stored in Home Assistant's config entry.",
+        "data": {
+          "ltmk": "gatt_ltmk key"
+        }
+      }
+    },
+    "error": {
+      "invalid_address": "Not a valid Bluetooth address.",
+      "invalid_key_format": "The key must be 64 hexadecimal characters.",
+      "invalid_auth": "The diffuser rejected the key.",
+      "cannot_connect": "Could not connect. Is the diffuser powered, in range of an adapter or Bluetooth proxy, and not connected to Mi Home?",
+      "unknown": "Unexpected error, see the log."
+    },
+    "abort": {
+      "already_configured": "This diffuser is already set up."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Xiaomi Smart Scent Diffuser",
+        "description": "How often to connect and refresh the state, in minutes. 0 means never: the state is refreshed after each command. Each refresh briefly blocks Mi Home.",
+        "data": {
+          "poll_minutes": "Refresh interval (minutes)"
+        }
+      }
+    }
+  },
+  "entity": {
+    "switch": {
+      "diffuser": {
+        "name": "Diffuser"
+      }
+    },
+    "light": {
+      "ambient_light": {
+        "name": "Ambient light"
+      }
+    }
+  }
+}
