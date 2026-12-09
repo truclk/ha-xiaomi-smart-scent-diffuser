@@ -4,6 +4,9 @@ Custom integration that controls the **Xiaomi Smart Scent Diffuser** (Mi Home, B
 Bluetooth through Home Assistant's own Bluetooth stack. No add-on, no bridge service, no MQTT, no
 cloud at runtime. Works on Home Assistant Container (Docker), Core, and OS.
 
+Mi Home model id: `xiaomi.diffuser.xw002` (confirmed on a real unit; the retail model number was not
+confirmed from the device itself).
+
 > **Experimental.** Tested on one real unit (on/off and light). It is an independent community
 > project, not affiliated with Xiaomi. "Xiaomi" and "Mi Home" are trademarks of their owners.
 
@@ -12,10 +15,17 @@ cloud at runtime. Works on Home Assistant Container (Docker), Core, and OS.
 | Entity | Notes |
 |---|---|
 | Switch: Diffuser | Starts/stops spraying |
+| Number: Spray time, Spray interval | 2-6 s and 10/15/20 min (config) |
+| Button: Quick diffusion | Sprays once, uses scent. **Experimental**: the action packet follows the reverse-engineering notes but has not been verified on hardware |
 | Light: Ambient light | On/off, RGB colour, brightness |
-| Sensor: Battery | Diagnostic |
+| Switches (config): Spray when someone is detected, Motion night light, Light auto off | The diffuser's own motion-sensor settings. *Light auto off* exists on MIoT spec v2 units only |
+| Sensors: Battery, Charging, Fault | Diagnostic |
 
-Spray time/interval and the scent-cartridge consumption are not exposed.
+Not exposed: the "someone moved" / "nobody moved" events. The diffuser only sends them while a
+Bluetooth session is open, and this integration connects on demand, so it cannot see them.
+
+If your leave-home automation must keep the diffuser off, also turn off *Spray when someone is detected*, since the diffuser can otherwise start itself when its sensor sees someone.
+
 
 ## Install
 

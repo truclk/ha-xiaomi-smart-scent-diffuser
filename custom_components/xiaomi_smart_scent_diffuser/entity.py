@@ -37,3 +37,9 @@ class DiffuserEntity(CoordinatorEntity[DiffuserCoordinator]):
             await self.coordinator.async_write(items)
         except DiffuserError as exc:
             raise HomeAssistantError(f"Xiaomi Smart Scent Diffuser: {exc}") from exc
+
+    async def _action(self, siid: int, aiid: int) -> None:
+        try:
+            await self.coordinator.async_action(siid, aiid)
+        except DiffuserError as exc:
+            raise HomeAssistantError(f"Xiaomi Smart Scent Diffuser: {exc}") from exc

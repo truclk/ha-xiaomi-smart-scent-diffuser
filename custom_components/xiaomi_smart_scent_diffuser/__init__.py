@@ -10,7 +10,14 @@ from .const import CONF_ADDRESS, CONF_LTMK, CONF_POLL_MINUTES, DEFAULT_POLL_MINU
 from .coordinator import DiffuserCoordinator
 from .device import XiaomiDiffuser
 
-PLATFORMS = [Platform.LIGHT, Platform.SENSOR, Platform.SWITCH]
+PLATFORMS = [
+    Platform.BINARY_SENSOR,
+    Platform.BUTTON,
+    Platform.LIGHT,
+    Platform.NUMBER,
+    Platform.SENSOR,
+    Platform.SWITCH,
+]
 
 type DiffuserConfigEntry = ConfigEntry[DiffuserCoordinator]
 

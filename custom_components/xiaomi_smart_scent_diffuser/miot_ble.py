@@ -290,6 +290,10 @@ class Client:
         )
         return self.pack(tid, 2, body)
 
+    def action_pkt(self, tid: int, siid: int, aiid: int) -> bytes:
+        """DoAction (opcode 5) without arguments: siid + aiid + count(0)."""
+        return self.pack(tid, 5, bytes([siid, aiid, 0]))
+
     def set_pkt(self, tid: int, items) -> bytes:
         """items: iterable of (siid, piid, typelen, value_bytes)."""
         items = list(items)
@@ -475,6 +479,11 @@ class Client:
         for prop in resp.get("props", []):
             if prop[-1] != "code=0":
                 raise DiffuserError(f"write rejected: {prop}")
+
+    async def do_action(self, siid: int, aiid: int) -> None:
+        """Run a MIoT action; any DoActionResp (opcode 6) counts as accepted."""
+        resp = await self.request(lambda tid: self.action_pkt(tid, siid, aiid))
+        _LOGGER.debug("action %s.%s response: %s", siid, aiid, resp.get("raw"))
 
     async def close(self) -> None:
         for task in list(self._tasks):

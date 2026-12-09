@@ -21,7 +21,7 @@ from custom_components.xiaomi_smart_scent_diffuser.miot_ble import (
 
 ADDRESS = "AA:BB:CC:DD:EE:FF"
 KEY = "00112233445566778899aabbccddeeff00112233445566778899aabbccddeeff"
-STATE = {(2, 2): 0, (3, 1): 1, (3, 2): 50, (3, 3): 0xFF8000, (5, 1): 90}
+STATE = {(2, 1): 0, (2, 3): 3, (2, 4): 15, (5, 2): 2, (4, 1): 1, (4, 2): 0, (4, 3): 1, (2, 2): 0, (3, 1): 1, (3, 2): 50, (3, 3): 0xFF8000, (5, 1): 90}
 
 READ = "custom_components.xiaomi_smart_scent_diffuser.device.XiaomiDiffuser.async_read_state"
 WRITE = "custom_components.xiaomi_smart_scent_diffuser.device.XiaomiDiffuser.async_write"
@@ -101,6 +101,41 @@ async def test_entities_show_state(hass: HomeAssistant) -> None:
     assert light.attributes["brightness"] == 128  # 50 / 100 * 255
     assert light.attributes["rgb_color"] == (255, 128, 0)
     assert hass.states.get("sensor.xiaomi_smart_scent_diffuser_battery").state == "90"
+
+
+async def test_setting_switches(hass: HomeAssistant) -> None:
+    write = AsyncMock(return_value={**STATE, (4, 1): 0})
+    with patch(READ, AsyncMock(return_value=STATE)), patch(WRITE, write):
+        await _setup(hass)
+        eid = "switch.xiaomi_smart_scent_diffuser_spray_when_someone_is_detected"
+        assert hass.states.get(eid).state == "on"
+        assert hass.states.get("switch.xiaomi_smart_scent_diffuser_motion_night_light").state == "off"
+        assert hass.states.get("switch.xiaomi_smart_scent_diffuser_light_auto_off").state == "on"
+        await hass.services.async_call("switch", "turn_off", {"entity_id": eid}, blocking=True)
+        assert write.call_args.args[0] == [(4, 1, 0x0001, b"\x00")]
+        assert hass.states.get(eid).state == "off"
+
+
+async def test_numbers_sensors_and_button(hass: HomeAssistant) -> None:
+    write = AsyncMock(return_value=STATE)
+    action = AsyncMock(return_value=STATE)
+    with patch(READ, AsyncMock(return_value=STATE)), patch(WRITE, write), patch(
+        "custom_components.xiaomi_smart_scent_diffuser.device.XiaomiDiffuser.async_action", action
+    ):
+        await _setup(hass)
+        assert hass.states.get("number.xiaomi_smart_scent_diffuser_spray_time").state == "3.0"
+        assert hass.states.get("number.xiaomi_smart_scent_diffuser_spray_interval").state == "15.0"
+        assert hass.states.get("binary_sensor.xiaomi_smart_scent_diffuser_fault").state == "off"
+        assert hass.states.get("binary_sensor.xiaomi_smart_scent_diffuser_charging").state == "off"
+        await hass.services.async_call(
+            "number", "set_value",
+            {"entity_id": "number.xiaomi_smart_scent_diffuser_spray_time", "value": 5}, blocking=True,
+        )
+        assert write.call_args.args[0] == [(2, 3, 0x1001, b"\x05")]
+        await hass.services.async_call(
+            "button", "press", {"entity_id": "button.xiaomi_smart_scent_diffuser_quick_diffusion"}, blocking=True
+        )
+        assert action.call_args.args == (4, 1)
 
 
 async def test_commands_write_expected_properties(hass: HomeAssistant) -> None:

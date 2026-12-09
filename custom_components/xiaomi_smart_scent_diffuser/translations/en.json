@@ -42,11 +42,41 @@
     "switch": {
       "diffuser": {
         "name": "Diffuser"
+      },
+      "auto_fragrance": {
+        "name": "Spray when someone is detected"
+      },
+      "auto_light": {
+        "name": "Motion night light"
+      },
+      "light_auto_off": {
+        "name": "Light auto off"
       }
     },
     "light": {
       "ambient_light": {
         "name": "Ambient light"
+      }
+    },
+    "number": {
+      "spray_time": {
+        "name": "Spray time"
+      },
+      "spray_interval": {
+        "name": "Spray interval"
+      }
+    },
+    "button": {
+      "quick_diffusion": {
+        "name": "Quick diffusion"
+      }
+    },
+    "binary_sensor": {
+      "fault": {
+        "name": "Fault"
+      },
+      "charging": {
+        "name": "Charging"
       }
     }
   }

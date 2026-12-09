@@ -42,3 +42,8 @@ class DiffuserCoordinator(DataUpdateCoordinator[State]):
         """Write properties, then publish the state read back from the device."""
         state = await self.device.async_write(items)
         self.async_set_updated_data(state)
+
+    async def async_action(self, siid: int, aiid: int) -> None:
+        """Run an action, then publish the state read back from the device."""
+        state = await self.device.async_action(siid, aiid)
+        self.async_set_updated_data(state)
