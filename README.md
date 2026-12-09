@@ -15,13 +15,17 @@ confirmed from the device itself).
 | Entity | Notes |
 |---|---|
 | Switch: Diffuser | Starts/stops spraying |
+| Number: Spray time, Spray interval | 2-6 s and 10/15/20 min (config) |
+| Button: Quick diffusion | Sprays once, uses scent. **Experimental**: the action packet follows the reverse-engineering notes but has not been verified on hardware |
 | Light: Ambient light | On/off, RGB colour, brightness |
-| Sensor: Battery | Diagnostic |
-| Switches (config): Spray when someone is detected, Motion night light, Light auto off | The diffuser's own motion-sensor settings. *Light auto off* exists on MIoT spec v2 units only. |
+| Switches (config): Spray when someone is detected, Motion night light, Light auto off | The diffuser's own motion-sensor settings. *Light auto off* exists on MIoT spec v2 units only |
+| Sensors: Battery, Charging, Fault | Diagnostic |
+
+Not exposed: the "someone moved" / "nobody moved" events. The diffuser only sends them while a
+Bluetooth session is open, and this integration connects on demand, so it cannot see them.
 
 If your leave-home automation must keep the diffuser off, also turn off *Spray when someone is detected*, since the diffuser can otherwise start itself when its sensor sees someone.
 
-Spray time/interval and the scent-cartridge consumption are not exposed.
 
 ## Install
 

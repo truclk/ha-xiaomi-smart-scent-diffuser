@@ -70,3 +70,12 @@ class XiaomiDiffuser:
             return await client.get_props(READ_PROPS)
 
         return await self._run(action)
+
+    async def async_action(self, siid: int, aiid: int) -> State:
+        """Connect, run an action, read back the state, disconnect."""
+
+        async def action(client: Client) -> State:
+            await client.do_action(siid, aiid)
+            return await client.get_props(READ_PROPS)
+
+        return await self._run(action)

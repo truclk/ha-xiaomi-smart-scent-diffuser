@@ -57,6 +57,27 @@
       "ambient_light": {
         "name": "Ambient light"
       }
+    },
+    "number": {
+      "spray_time": {
+        "name": "Spray time"
+      },
+      "spray_interval": {
+        "name": "Spray interval"
+      }
+    },
+    "button": {
+      "quick_diffusion": {
+        "name": "Quick diffusion"
+      }
+    },
+    "binary_sensor": {
+      "fault": {
+        "name": "Fault"
+      },
+      "charging": {
+        "name": "Charging"
+      }
     }
   }
 }
