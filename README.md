@@ -17,6 +17,9 @@ confirmed from the device itself).
 | Switch: Diffuser | Starts/stops spraying |
 | Light: Ambient light | On/off, RGB colour, brightness |
 | Sensor: Battery | Diagnostic |
+| Switches (config): Spray when someone is detected, Motion night light, Light auto off | The diffuser's own motion-sensor settings. *Light auto off* exists on MIoT spec v2 units only. |
+
+If your leave-home automation must keep the diffuser off, also turn off *Spray when someone is detected*, since the diffuser can otherwise start itself when its sensor sees someone.
 
 Spray time/interval and the scent-cartridge consumption are not exposed.
 

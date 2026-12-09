@@ -42,6 +42,15 @@
     "switch": {
       "diffuser": {
         "name": "Diffuser"
+      },
+      "auto_fragrance": {
+        "name": "Spray when someone is detected"
+      },
+      "auto_light": {
+        "name": "Motion night light"
+      },
+      "light_auto_off": {
+        "name": "Light auto off"
       }
     },
     "light": {
