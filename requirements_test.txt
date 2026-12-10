@@ -1,0 +1,5 @@
+pytest-homeassistant-custom-component
+# imported by Home Assistant's bluetooth/usb components but not pulled in by the test package
+aiousbwatcher
+bluetooth-auto-recovery
+pyserial
