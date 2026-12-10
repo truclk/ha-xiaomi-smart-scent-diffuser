@@ -1,6 +1,9 @@
 {
   "domain": "xiaomi_smart_scent_diffuser",
   "name": "Xiaomi Smart Scent Diffuser",
+  "categories": [
+    "appliances_cleaning"
+  ],
   "codeowners": [
     "@truclk"
   ],
@@ -17,8 +20,5 @@
     "bleak_retry_connector"
   ],
   "requirements": [],
-  "version": "0.1.0",
-  "categories": [
-    "appliances_cleaning"
-  ]
+  "version": "0.1.0"
 }
